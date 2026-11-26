@@ -1,0 +1,39 @@
+
+<div class="action">
+    <div class="images">
+        {% if action.user.profile.photo %}
+            <a href="{{ action.user.get_absolute_url }}">
+                <img src="{{ action.user.profile.photo.url }}"
+                     alt="{{ action.user.get_full_name }}"
+                     class="item-img">
+            </a>
+        {% endif %}
+
+        {% if action.target %}
+            {% if action.target.image %}
+                <a href="{{ action.target.get_absolute_url }}">
+                    <img src="{{ action.target.image.url }}" class="item-img">
+                </a>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <div class="info">
+        <p>
+            <span class="date">{{ action.created|timesince }} ago</span>
+            <br>
+
+            <a href="{{ action.user.get_absolute_url }}">
+                {{ action.user.first_name }}
+            </a>
+
+            {{ action.verb }}
+
+            {% if action.target %}
+                <a href="{{ action.target.get_absolute_url }}">
+                    {{ action.target }}
+                </a>
+            {% endif %}
+        </p>
+    </div>
+</div>
