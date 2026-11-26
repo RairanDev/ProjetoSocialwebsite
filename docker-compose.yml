@@ -1,0 +1,8 @@
+
+services:
+  redis:
+    image: redis:7.2.4
+    container_name: bookmarks-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
